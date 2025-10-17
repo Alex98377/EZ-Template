@@ -11,12 +11,19 @@ file, You can obtain one at http://mozilla.org/MPL/2.0/.
 #include <string.h>
 
 #include "api.h"
-#include "okapi/api/units/QAngle.hpp"
-#include "okapi/api/units/QLength.hpp"
-#include "okapi/api/units/QTime.hpp"
+//#include "okapi/api/units/QAngle.hpp"
+//#include "okapi/api/units/QLength.hpp"
+//#include "okapi/api/units/QTime.hpp"
+
+//replace with lemlibUnits
+//#include "units/Angle.hpp"
+//#include "units/"
+#include "units/units.hpp"
+#include "units/Angle.hpp"
+
 #include "util.hpp"
 
-using namespace okapi::literals;
+//using namespace okapi::literals;
 
 /**
  * Controller.
@@ -109,7 +116,7 @@ enum e_angle_behavior { raw = 0,
                         longest = 4 };
 
 const double ANGLE_NOT_SET = 0.0000000000000000000001;
-const okapi::QAngle p_ANGLE_NOT_SET = 0.0000000000000000000001_deg;
+const units::Angle p_ANGLE_NOT_SET = 0.0000000000000000000001_deg;
 
 /**
  * Struct for coordinates.
@@ -124,9 +131,9 @@ typedef struct pose {
  * Struct for united coordinates.
  */
 typedef struct united_pose {
-  okapi::QLength x;
-  okapi::QLength y;
-  okapi::QAngle theta = p_ANGLE_NOT_SET;
+  Length x;
+  Length y;
+  units::Angle theta = p_ANGLE_NOT_SET;
 } united_pose;
 
 /**

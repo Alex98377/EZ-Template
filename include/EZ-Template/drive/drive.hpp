@@ -16,9 +16,7 @@ file, You can obtain one at http://mozilla.org/MPL/2.0/.
 #include "EZ-Template/slew.hpp"
 #include "EZ-Template/tracking_wheel.hpp"
 #include "EZ-Template/util.hpp"
-#include "okapi/api/units/QAngle.hpp"
-#include "okapi/api/units/QLength.hpp"
-#include "okapi/api/units/QTime.hpp"
+#include "units/units.hpp"
 #include "pros/motor_group.hpp"
 #include "pros/motors.h"
 
@@ -155,11 +153,11 @@ class Drive {
    * Slew ramps up the speed of the robot until the set distance is traveled.
    *
    * \param distance
-   *        the distance the robot travels before reaching max speed, an okapi distance unit
+   *        the distance the robot travels before reaching max speed, an  distance unit
    * \param min_speed
    *        the starting speed for the movement, 0 - 127
    */
-  void slew_swing_constants_set(okapi::QLength distance, int min_speed);
+  void slew_swing_constants_set(Length distance, int min_speed);
 
   /**
    * Sets constants for slew for forward swing movements.
@@ -167,11 +165,11 @@ class Drive {
    * Slew ramps up the speed of the robot until the set distance is traveled.
    *
    * \param distance
-   *        the distance the robot travels before reaching max speed, an okapi distance unit
+   *        the distance the robot travels before reaching max speed, an  distance unit
    * \param min_speed
    *        the starting speed for the movement, 0 - 127
    */
-  void slew_swing_constants_forward_set(okapi::QLength distance, int min_speed);
+  void slew_swing_constants_forward_set(Length distance, int min_speed);
 
   /**
    * Sets constants for slew for backward swing movements.
@@ -179,11 +177,11 @@ class Drive {
    * Slew ramps up the speed of the robot until the set distance is traveled.
    *
    * \param distance
-   *        the distance the robot travels before reaching max speed, an okapi distance unit
+   *        the distance the robot travels before reaching max speed, an  distance unit
    * \param min_speed
    *        the starting speed for the movement, 0 - 127
    */
-  void slew_swing_constants_backward_set(okapi::QLength distance, int min_speed);
+  void slew_swing_constants_backward_set(Length distance, int min_speed);
 
   /**
    * Sets constants for slew for swing movements.
@@ -191,11 +189,11 @@ class Drive {
    * Slew ramps up the speed of the robot until the set distance is traveled.
    *
    * \param distance
-   *        the distance the robot travels before reaching max speed, an okapi angle unit
+   *        the distance the robot travels before reaching max speed, an  angle unit
    * \param min_speed
    *        the starting speed for the movement, 0 - 127
    */
-  void slew_swing_constants_set(okapi::QAngle distance, int min_speed);
+  void slew_swing_constants_set(units::Angle distance, int min_speed);
 
   /**
    * Sets constants for slew for swing forward movements.
@@ -203,11 +201,11 @@ class Drive {
    * Slew ramps up the speed of the robot until the set distance is traveled.
    *
    * \param distance
-   *        the distance the robot travels before reaching max speed, an okapi angle unit
+   *        the distance the robot travels before reaching max speed, an  angle unit
    * \param min_speed
    *        the starting speed for the movement, 0 - 127
    */
-  void slew_swing_constants_forward_set(okapi::QAngle distance, int min_speed);
+  void slew_swing_constants_forward_set(units::Angle distance, int min_speed);
 
   /**
    * Sets constants for slew for swing backward movements.
@@ -215,11 +213,11 @@ class Drive {
    * Slew ramps up the speed of the robot until the set distance is traveled.
    *
    * \param distance
-   *        the distance the robot travels before reaching max speed, an okapi angle unit
+   *        the distance the robot travels before reaching max speed, an  angle unit
    * \param min_speed
    *        the starting speed for the movement, 0 - 127
    */
-  void slew_swing_constants_backward_set(okapi::QAngle distance, int min_speed);
+  void slew_swing_constants_backward_set(units::Angle distance, int min_speed);
 
   /**
    * Sets constants for slew for turns.
@@ -227,11 +225,11 @@ class Drive {
    * Slew ramps up the speed of the robot until the set distance is traveled.
    *
    * \param distance
-   *        the distance the robot travels before reaching max speed, an okapi angle unit
+   *        the distance the robot travels before reaching max speed, an  angle unit
    * \param min_speed
    *        the starting speed for the movement, 0 - 127
    */
-  void slew_turn_constants_set(okapi::QAngle distance, int min_speed);
+  void slew_turn_constants_set(units::Angle distance, int min_speed);
 
   /**
    * Sets constants for slew for driving forward.
@@ -239,11 +237,11 @@ class Drive {
    * Slew ramps up the speed of the robot until the set distance is traveled.
    *
    * \param distance
-   *        the distance the robot travels before reaching max speed, an okapi distance unit
+   *        the distance the robot travels before reaching max speed, an  distance unit
    * \param min_speed
    *        the starting speed for the movement, 0 - 127
    */
-  void slew_drive_constants_forward_set(okapi::QLength distance, int min_speed);
+  void slew_drive_constants_forward_set(Length distance, int min_speed);
 
   /**
    * Sets constants for slew for driving backward.
@@ -251,11 +249,11 @@ class Drive {
    * Slew ramps up the speed of the robot until the set distance is traveled.
    *
    * \param distance
-   *        the distance the robot travels before reaching max speed, an okapi distance unit
+   *        the distance the robot travels before reaching max speed, an  distance unit
    * \param min_speed
    *        the starting speed for the movement, 0 - 127
    */
-  void slew_drive_constants_backward_set(okapi::QLength distance, int min_speed);
+  void slew_drive_constants_backward_set(Length distance, int min_speed);
 
   /**
    * Sets constants for slew for driving.
@@ -263,11 +261,11 @@ class Drive {
    * Slew ramps up the speed of the robot until the set distance is traveled.
    *
    * \param distance
-   *        the distance the robot travels before reaching max speed, an okapi distance unit
+   *        the distance the robot travels before reaching max speed, an  distance unit
    * \param min_speed
    *        the starting speed for the movement, 0 - 127
    */
-  void slew_drive_constants_set(okapi::QLength distance, int min_speed);
+  void slew_drive_constants_set(Length distance, int min_speed);
 
   /**
    * Sets the default slew for drive forwards and backwards motions, can be overwritten in movement functions.
@@ -545,9 +543,9 @@ class Drive {
    * This is used for tracking.
    *
    * \param input
-   *        an okapi unit, from center of the wheel to center of the wheel
+   *        an  unit, from center of the wheel to center of the wheel
    */
-  void drive_width_set(okapi::QLength p_input);
+  void drive_width_set(Length p_input);
 
   /**
    * Returns the width of the drive
@@ -566,9 +564,9 @@ class Drive {
    * Sets the current X coordinate of the robot.
    *
    * \param p_x
-   *        new x coordinate as an okapi unit
+   *        new x coordinate as an  unit
    */
-  void odom_x_set(okapi::QLength p_x);
+  void odom_x_set(Length p_x);
 
   /**
    * Returns the current X coordinate of the robot in inches.
@@ -587,9 +585,9 @@ class Drive {
    * Sets the current Y coordinate of the robot.
    *
    * \param p_y
-   *        new y coordinate as an okapi unit
+   *        new y coordinate as an  unit
    */
-  void odom_y_set(okapi::QLength p_y);
+  void odom_y_set(Length p_y);
 
   /**
    * Returns the current Y coordinate of the robot in inches.
@@ -608,9 +606,9 @@ class Drive {
    * Sets the current Theta of the robot.
    *
    * \param p_a
-   *        new angle as an okapi unit
+   *        new angle as an  unit
    */
-  void odom_theta_set(okapi::QAngle p_a);
+  void odom_theta_set(units::Angle p_a);
 
   /**
    * Returns the current Theta of the robot in degrees.
@@ -629,7 +627,7 @@ class Drive {
    * Sets the current pose of the robot.
    *
    * \param itarget
-   *        {x, y, t} as an okapi unit
+   *        {x, y, t} as an  unit
    */
   void odom_pose_set(united_pose itarget);
 
@@ -647,11 +645,11 @@ class Drive {
    * Sets the current X and Y coordinate for the robot.
    *
    * \param p_x
-   *        new x value, okapi unit
+   *        new x value,  unit
    * \param p_y
-   *        new y value, okapi unit
+   *        new y value,  unit
    */
-  void odom_xy_set(okapi::QLength p_x, okapi::QLength p_y);
+  void odom_xy_set(Length p_x, Length p_y);
 
   /**
    * Sets the current X, Y, and Theta values for the robot.
@@ -669,13 +667,13 @@ class Drive {
    * Sets the current X, Y, and Theta values for the robot.
    *
    * \param p_x
-   *        new x value, okapi unit
+   *        new x value,  unit
    * \param p_y
-   *        new y value, okapi unit
+   *        new y value,  unit
    * \param p_t
-   *        new theta value, okapi unit
+   *        new theta value,  unit
    */
-  void odom_xyt_set(okapi::QLength p_x, okapi::QLength p_y, okapi::QAngle p_t);
+  void odom_xyt_set(Length p_x, Length p_y, units::Angle p_t);
 
   /**
    * Returns the current pose of the robot.
@@ -759,9 +757,9 @@ class Drive {
    * Sets how far away the carrot point can be from the target point.
    *
    * \param distance
-   *        distance as an okapi unit
+   *        distance as an  unit
    */
-  void odom_boomerang_distance_set(okapi::QLength p_distance);
+  void odom_boomerang_distance_set(Length p_distance);
 
   /**
    * Returns how far away the carrot point can be from target.
@@ -795,9 +793,9 @@ class Drive {
    * Sets the spacing between points when points get injected into the path.
    *
    * \param spacing
-   *        a small number in okapi units
+   *        a small number in  units
    */
-  void odom_path_spacing_set(okapi::QLength p_spacing);
+  void odom_path_spacing_set(Length p_spacing);
 
   /**
    * Returns the spacing between points when points get injected into the path.
@@ -845,9 +843,9 @@ class Drive {
    * Sets how far away the robot looks in the path during pure pursuits.
    *
    * \param distance
-   *        how long the "carrot on a stick" is, in okapi units
+   *        how long the "carrot on a stick" is, in  units
    */
-  void odom_look_ahead_set(okapi::QLength p_distance);
+  void odom_look_ahead_set(Length p_distance);
 
   /**
    * Returns how far away the robot looks in the path during pure pursuits.
@@ -937,9 +935,9 @@ class Drive {
    * Gives some wiggle room in shortest vs longest, so a 180.1 and 179.9 degree turns have consistent behavior.
    *
    * \param p_tolerance
-   *        angle wiggle room, an okapi unit
+   *        angle wiggle room, an  unit
    */
-  void pid_angle_behavior_tolerance_set(okapi::QAngle p_tolerance);
+  void pid_angle_behavior_tolerance_set(units::Angle p_tolerance);
 
   /**
    * Gives some wiggle room in shortest vs longest, so a 180.1 and 179.9 degree turns have consistent behavior.
@@ -1130,7 +1128,7 @@ class Drive {
    */
   int opcontrol_joystick_threshold_get();
 
-  /**
+  /** 
    * Resets drive sensors at the start of opcontrol.
    */
   void opcontrol_drive_sensors_reset();
@@ -1533,7 +1531,7 @@ class Drive {
   /////
 
   /**
-   * Sets the robot to move forward using PID without okapi units, only using slew if globally enabled.
+   * Sets the robot to move forward using PID without  units, only using slew if globally enabled.
    *
    * This function is actually odom.
    *
@@ -1545,7 +1543,7 @@ class Drive {
   void pid_odom_set(double target, int speed);
 
   /**
-   * Sets the robot to move forward using PID without okapi units, using slew if enabled for this motion.
+   * Sets the robot to move forward using PID without  units, using slew if enabled for this motion.
    *
    * This function is actually odom
    *
@@ -1559,7 +1557,7 @@ class Drive {
   void pid_odom_set(double target, int speed, bool slew_on);
 
   /**
-   * Sets the robot to move forward using PID with okapi units, only using slew if globally enabled.
+   * Sets the robot to move forward using PID with  units, only using slew if globally enabled.
    *
    * This function is actually odom
    *
@@ -1568,10 +1566,10 @@ class Drive {
    * \param speed
    *        0 to 127, max speed during motion
    */
-  void pid_odom_set(okapi::QLength p_target, int speed);
+  void pid_odom_set(Length p_target, int speed);
 
   /**
-   * Sets the robot to move forward using PID with okapi units, using slew if enabled for this motion.
+   * Sets the robot to move forward using PID with  units, using slew if enabled for this motion.
    *
    * This function is actually odom
    *
@@ -1584,7 +1582,7 @@ class Drive {
    * \param toggle_heading
    *        toggle for heading correction.  true enables, false disables
    */
-  void pid_odom_set(okapi::QLength p_target, int speed, bool slew_on);
+  void pid_odom_set(Length p_target, int speed, bool slew_on);
 
   /**
    * Takes in an odom movement to go to a single point.  If an angle is set, this will run boomerang.  Uses slew if globally enabled.
@@ -1644,7 +1642,7 @@ class Drive {
    * Takes in an odom movement to go to a single point using boomerang.  If an angle is set, this will run boomerang.  Uses slew if globally enabled.
    *
    * \param imovement
-   *        {{x, y, t}, fwd/rev, 1-127}  an odom movement.  values are united here with okapi units
+   *        {{x, y, t}, fwd/rev, 1-127}  an odom movement.  values are united here with  units
    */
   void pid_odom_boomerang_set(united_odom p_imovement);
 
@@ -1652,7 +1650,7 @@ class Drive {
    * Takes in an odom movement to go to a single point using boomerang.  If an angle is set, this will run boomerang.  Uses slew if enabled for this motion.
    *
    * \param imovement
-   *        {{x, y, t}, fwd/rev, 1-127}  an odom movement.  values are united here with okapi units
+   *        {{x, y, t}, fwd/rev, 1-127}  an odom movement.  values are united here with  units
    * \param slew_on
    *        ramp up from a lower speed to your target speed
    */
@@ -1662,7 +1660,7 @@ class Drive {
    * Takes in an odom movement to go to a single point.  If an angle is set, this will run boomerang.  Uses slew if globally enabled.
    *
    * \param imovement
-   *        {{x, y, t}, fwd/rev, 1-127}  an odom movement.  values are united here with okapi units
+   *        {{x, y, t}, fwd/rev, 1-127}  an odom movement.  values are united here with  units
    */
   void pid_odom_ptp_set(united_odom p_imovement);
 
@@ -1670,7 +1668,7 @@ class Drive {
    * Takes in an odom movement to go to a single point.  If an angle is set, this will run boomerang.  Uses slew if enabled for this motion.
    *
    * \param imovement
-   *        {{x, y, t}, fwd/rev, 1-127}  an odom movement.  values are united here with okapi units
+   *        {{x, y, t}, fwd/rev, 1-127}  an odom movement.  values are united here with  units
    * \param slew_on
    *        ramp up from a lower speed to your target speed
    */
@@ -1680,7 +1678,7 @@ class Drive {
    * Takes in an odom movement to go to a single point.  If an angle is set, this will run boomerang.  Uses slew if globally enabled.
    *
    * \param imovement
-   *        {{x, y, t}, fwd/rev, 1-127}  an odom movement.  values are united here with okapi units
+   *        {{x, y, t}, fwd/rev, 1-127}  an odom movement.  values are united here with  units
    */
   void pid_odom_set(united_odom p_imovement);
 
@@ -1688,7 +1686,7 @@ class Drive {
    * Takes in an odom movement to go to a single point.  If an angle is set, this will run boomerang.  Uses slew if enabled for this motion.
    *
    * \param imovement
-   *        {{x, y, t}, fwd/rev, 1-127}  an odom movement.  values are united here with okapi units
+   *        {{x, y, t}, fwd/rev, 1-127}  an odom movement.  values are united here with  units
    * \param slew_on
    *        ramp up from a lower speed to your target speed
    */
@@ -1770,7 +1768,7 @@ class Drive {
    * Takes in odom movements to go through multiple points, will inject and smooth the path.  If an angle is set, this will run boomerang for that point.  Uses slew if globally enabled.
    *
    * \param imovements
-   *        {{{x, y, t}, fwd/rev, 1-127}, {{x, y, t}, fwd/rev, 1-127}}  odom movements.  values are united here with okapi units
+   *        {{{x, y, t}, fwd/rev, 1-127}, {{x, y, t}, fwd/rev, 1-127}}  odom movements.  values are united here with  units
    */
   void pid_odom_smooth_pp_set(std::vector<united_odom> p_imovements);
 
@@ -1778,7 +1776,7 @@ class Drive {
    * Takes in odom movements to go through multiple points, will inject and smooth the path.  If an angle is set, this will run boomerang for that point.  Uses slew if enabled for this motion.
    *
    * \param imovements
-   *        {{{x, y, t}, fwd/rev, 1-127}, {{x, y, t}, fwd/rev, 1-127}}  odom movements.  values are united here with okapi units
+   *        {{{x, y, t}, fwd/rev, 1-127}, {{x, y, t}, fwd/rev, 1-127}}  odom movements.  values are united here with  units
    * \param slew_on
    *        ramp up from a lower speed to your target speed
    */
@@ -1788,7 +1786,7 @@ class Drive {
    * Takes in odom movements to go through multiple points, will inject into the path.  If an angle is set, this will run boomerang for that point.  Uses slew if globally enabled.
    *
    * \param imovements
-   *        {{{x, y, t}, fwd/rev, 1-127}, {{x, y, t}, fwd/rev, 1-127}}  odom movements.  values are united here with okapi units
+   *        {{{x, y, t}, fwd/rev, 1-127}, {{x, y, t}, fwd/rev, 1-127}}  odom movements.  values are united here with  units
    */
   void pid_odom_injected_pp_set(std::vector<united_odom> p_imovements);
 
@@ -1796,7 +1794,7 @@ class Drive {
    * Takes in odom movements to go through multiple points, will inject into the path.  If an angle is set, this will run boomerang for that point.  Uses slew if enabled for this motion.
    *
    * \param imovements
-   *        {{{x, y, t}, fwd/rev, 1-127}, {{x, y, t}, fwd/rev, 1-127}}  odom movements.  values are united here with okapi units
+   *        {{{x, y, t}, fwd/rev, 1-127}, {{x, y, t}, fwd/rev, 1-127}}  odom movements.  values are united here with  units
    * \param slew_on
    *        ramp up from a lower speed to your target speed
    */
@@ -1806,7 +1804,7 @@ class Drive {
    * Takes in odom movements to go through multiple points.  If an angle is set, this will run boomerang for that point.  Uses slew if globally enabled.
    *
    * \param imovements
-   *        {{{x, y, t}, fwd/rev, 1-127}, {{x, y, t}, fwd/rev, 1-127}}  odom movements.  values are united here with okapi units
+   *        {{{x, y, t}, fwd/rev, 1-127}, {{x, y, t}, fwd/rev, 1-127}}  odom movements.  values are united here with  units
    */
   void pid_odom_pp_set(std::vector<united_odom> p_imovements);
 
@@ -1814,7 +1812,7 @@ class Drive {
    * Takes in odom movements to go through multiple points.  If an angle is set, this will run boomerang for that point.  Uses slew if enabled for this motion.
    *
    * \param imovements
-   *        {{{x, y, t}, fwd/rev, 1-127}, {{x, y, t}, fwd/rev, 1-127}}  odom movements.  values are united here with okapi units
+   *        {{{x, y, t}, fwd/rev, 1-127}, {{x, y, t}, fwd/rev, 1-127}}  odom movements.  values are united here with  units
    * \param slew_on
    *        ramp up from a lower speed to your target speed
    */
@@ -1824,7 +1822,7 @@ class Drive {
    * Takes in odom movements to go through multiple points, will inject and smooth the path.  If an angle is set, this will run boomerang for that point.  Uses slew if globally enabled.
    *
    * \param imovements
-   *        {{{x, y, t}, fwd/rev, 1-127}, {{x, y, t}, fwd/rev, 1-127}}  odom movements.  values are united here with okapi units
+   *        {{{x, y, t}, fwd/rev, 1-127}, {{x, y, t}, fwd/rev, 1-127}}  odom movements.  values are united here with  units
    */
   void pid_odom_set(std::vector<united_odom> p_imovements);
 
@@ -1832,27 +1830,27 @@ class Drive {
    * Takes in odom movements to go through multiple points, will inject and smooth the path.  If an angle is set, this will run boomerang for that point.  Uses slew if enabled for this motion.
    *
    * \param imovements
-   *        {{{x, y, t}, fwd/rev, 1-127}, {{x, y, t}, fwd/rev, 1-127}}  odom movements.  values are united here with okapi units
+   *        {{{x, y, t}, fwd/rev, 1-127}, {{x, y, t}, fwd/rev, 1-127}}  odom movements.  values are united here with  units
    * \param slew_on
    *        ramp up from a lower speed to your target speed
    */
   void pid_odom_set(std::vector<united_odom> p_imovements, bool slew_on);
 
   /**
-   * Sets the robot to move forward using PID with okapi units, only using slew if globally enabled.
+   * Sets the robot to move forward using PID with  units, only using slew if globally enabled.
    *
    * \param p_target
-   *        target okapi unit
+   *        target  unit
    * \param speed
    *        0 to 127, max speed during motion
    */
-  void pid_drive_set(okapi::QLength p_target, int speed);
+  void pid_drive_set(Length p_target, int speed);
 
   /**
-   * Sets the robot to move forward using PID with okapi units, using slew if enabled for this motion.
+   * Sets the robot to move forward using PID with  units, using slew if enabled for this motion.
    *
    * \param p_target
-   *        target okapi unit
+   *        target  unit
    * \param speed
    *        0 to 127, max speed during motion
    * \param slew_on
@@ -1860,10 +1858,10 @@ class Drive {
    * \param toggle_heading
    *        toggle for heading correction.  true enables, false disables
    */
-  void pid_drive_set(okapi::QLength p_target, int speed, bool slew_on, bool toggle_heading = true);
+  void pid_drive_set(Length p_target, int speed, bool slew_on, bool toggle_heading = true);
 
   /**
-   * Sets the robot to move forward using PID without okapi units, only using slew if globally enabled.
+   * Sets the robot to move forward using PID without  units, only using slew if globally enabled.
    *
    * \param target
    *        target value in inches
@@ -1873,7 +1871,7 @@ class Drive {
   void pid_drive_set(double target, int speed);
 
   /**
-   * Sets the robot to move forward using PID without okapi units, using slew if enabled for this motion.
+   * Sets the robot to move forward using PID without  units, using slew if enabled for this motion.
    *
    * \param target
    *        target value in inches
@@ -1938,7 +1936,7 @@ class Drive {
    * Sets the robot to turn face a point using PID and odometry.
    *
    * \param target
-   *        {x, y}  a target point to face.  this uses okapi units
+   *        {x, y}  a target point to face.  this uses  units
    * \param speed
    *        0 to 127, max speed during motion
    */
@@ -1948,7 +1946,7 @@ class Drive {
    * Sets the robot to turn face a point using PID and odometry.
    *
    * \param target
-   *        {x, y}  a target point to face.  this uses okapi units
+   *        {x, y}  a target point to face.  this uses  units
    * \param speed
    *        0 to 127, max speed during motion
    * \param slew_on
@@ -1960,7 +1958,7 @@ class Drive {
    * Sets the robot to turn face a point using PID and odometry.
    *
    * \param target
-   *        {x, y}  a target point to face.  this uses okapi units
+   *        {x, y}  a target point to face.  this uses  units
    * \param speed
    *        0 to 127, max speed during motion
    * \param behavior
@@ -1972,7 +1970,7 @@ class Drive {
    * Sets the robot to turn face a point using PID and odometry.
    *
    * \param target
-   *        {x, y}  a target point to face.  this uses okapi units
+   *        {x, y}  a target point to face.  this uses  units
    * \param speed
    *        0 to 127, max speed during motion
    * \param behavior
@@ -2033,92 +2031,44 @@ class Drive {
   void pid_turn_set(double target, int speed, e_angle_behavior behavior, bool slew_on);
 
   /**
-   * Sets the robot to turn relative to initial heading using PID with okapi units.
+   * Sets the robot to turn relative to initial heading using PID with  units.
    *
    * \param p_target
-   *        target value in okapi angle units
+   *        target value in  angle units
    * \param speed
    *        0 to 127, max speed during motion
    */
-  void pid_turn_set(okapi::QAngle p_target, int speed);
+  void pid_turn_set(units::Angle p_target, int speed);
 
   /**
-   * Sets the robot to turn relative to initial heading using PID with okapi units.
+   * Sets the robot to turn relative to initial heading using PID with  units.
    *
    * \param p_target
-   *        target value in okapi angle units
-   * \param speed
-   *        0 to 127, max speed during motion
-   * \param behavior
-   *        changes what direction the robot will turn.  can be left, right, shortest, longest, raw
-   */
-  void pid_turn_set(okapi::QAngle p_target, int speed, e_angle_behavior behavior);
-
-  /**
-   * Sets the robot to turn relative to initial heading using PID with okapi units, using slew if enabled for this motion.
-   *
-   * \param p_target
-   *        target value in okapi angle units
-   * \param speed
-   *        0 to 127, max speed during motion
-   * \param slew_on
-   *        ramp up from a lower speed to your target speed
-   */
-  void pid_turn_set(okapi::QAngle p_target, int speed, bool slew_on);
-
-  /**
-   * Sets the robot to turn relative to initial heading using PID with okapi units, using slew if enabled for this motion.
-   *
-   * \param p_target
-   *        target value in okapi angle units
-   * \param speed
-   *        0 to 127, max speed during motion
-   * \param behavior
-   *        changes what direction the robot will turn.  can be left, right, shortest, longest, raw
-   * \param slew_on
-   *        ramp up from a lower speed to your target speed
-   */
-  void pid_turn_set(okapi::QAngle p_target, int speed, e_angle_behavior behavior, bool slew_on);
-
-  /**
-   * Sets the robot to turn relative to current heading using PID with okapi units, only using slew if globally enabled.
-   *
-   * \param p_target
-   *        target value in okapi angle units
-   * \param speed
-   *        0 to 127, max speed during motion
-   */
-  void pid_turn_relative_set(okapi::QAngle p_target, int speed);
-
-  /**
-   * Sets the robot to turn relative to current heading using PID with okapi units, only using slew if globally enabled.
-   *
-   * \param p_target
-   *        target value in okapi angle units
+   *        target value in  angle units
    * \param speed
    *        0 to 127, max speed during motion
    * \param behavior
    *        changes what direction the robot will turn.  can be left, right, shortest, longest, raw
    */
-  void pid_turn_relative_set(okapi::QAngle p_target, int speed, e_angle_behavior behavior);
+  void pid_turn_set(units::Angle p_target, int speed, e_angle_behavior behavior);
 
   /**
-   * Sets the robot to turn relative to current heading using PID with okapi units, using slew if enabled for this motion.
+   * Sets the robot to turn relative to initial heading using PID with  units, using slew if enabled for this motion.
    *
    * \param p_target
-   *        target value in okapi angle units
+   *        target value in  angle units
    * \param speed
    *        0 to 127, max speed during motion
    * \param slew_on
    *        ramp up from a lower speed to your target speed
    */
-  void pid_turn_relative_set(okapi::QAngle p_target, int speed, bool slew_on);
+  void pid_turn_set(units::Angle p_target, int speed, bool slew_on);
 
   /**
-   * Sets the robot to turn relative to current heading using PID with okapi units, using slew if enabled for this motion.
+   * Sets the robot to turn relative to initial heading using PID with  units, using slew if enabled for this motion.
    *
    * \param p_target
-   *        target value in okapi angle units
+   *        target value in  angle units
    * \param speed
    *        0 to 127, max speed during motion
    * \param behavior
@@ -2126,10 +2076,58 @@ class Drive {
    * \param slew_on
    *        ramp up from a lower speed to your target speed
    */
-  void pid_turn_relative_set(okapi::QAngle p_target, int speed, e_angle_behavior behavior, bool slew_on);
+  void pid_turn_set(units::Angle p_target, int speed, e_angle_behavior behavior, bool slew_on);
 
   /**
-   * Sets the robot to turn relative to current heading using PID without okapi units, only using slew if globally enabled.
+   * Sets the robot to turn relative to current heading using PID with  units, only using slew if globally enabled.
+   *
+   * \param p_target
+   *        target value in  angle units
+   * \param speed
+   *        0 to 127, max speed during motion
+   */
+  void pid_turn_relative_set(units::Angle p_target, int speed);
+
+  /**
+   * Sets the robot to turn relative to current heading using PID with  units, only using slew if globally enabled.
+   *
+   * \param p_target
+   *        target value in  angle units
+   * \param speed
+   *        0 to 127, max speed during motion
+   * \param behavior
+   *        changes what direction the robot will turn.  can be left, right, shortest, longest, raw
+   */
+  void pid_turn_relative_set(units::Angle p_target, int speed, e_angle_behavior behavior);
+
+  /**
+   * Sets the robot to turn relative to current heading using PID with  units, using slew if enabled for this motion.
+   *
+   * \param p_target
+   *        target value in  angle units
+   * \param speed
+   *        0 to 127, max speed during motion
+   * \param slew_on
+   *        ramp up from a lower speed to your target speed
+   */
+  void pid_turn_relative_set(units::Angle p_target, int speed, bool slew_on);
+
+  /**
+   * Sets the robot to turn relative to current heading using PID with  units, using slew if enabled for this motion.
+   *
+   * \param p_target
+   *        target value in  angle units
+   * \param speed
+   *        0 to 127, max speed during motion
+   * \param behavior
+   *        changes what direction the robot will turn.  can be left, right, shortest, longest, raw
+   * \param slew_on
+   *        ramp up from a lower speed to your target speed
+   */
+  void pid_turn_relative_set(units::Angle p_target, int speed, e_angle_behavior behavior, bool slew_on);
+
+  /**
+   * Sets the robot to turn relative to current heading using PID without  units, only using slew if globally enabled.
    *
    * \param p_target
    *        target value as a double, unit is degrees
@@ -2139,7 +2137,7 @@ class Drive {
   void pid_turn_relative_set(double target, int speed);
 
   /**
-   * Sets the robot to turn relative to current heading using PID without okapi units, only using slew if globally enabled.
+   * Sets the robot to turn relative to current heading using PID without  units, only using slew if globally enabled.
    *
    * \param p_target
    *        target value as a double, unit is degrees
@@ -2151,7 +2149,7 @@ class Drive {
   void pid_turn_relative_set(double target, int speed, e_angle_behavior behavior);
 
   /**
-   * Sets the robot to turn relative to current heading using PID without okapi units, using slew if enabled for this motion.
+   * Sets the robot to turn relative to current heading using PID without  units, using slew if enabled for this motion.
    *
    * \param p_target
    *        target value as a double, unit is degrees
@@ -2163,7 +2161,7 @@ class Drive {
   void pid_turn_relative_set(double target, int speed, bool slew_on);
 
   /**
-   * Sets the robot to turn relative to current heading using PID without okapi units, using slew if enabled for this motion.
+   * Sets the robot to turn relative to current heading using PID without  units, using slew if enabled for this motion.
    *
    * \param p_target
    *        target value as a double, unit is degrees
@@ -2177,7 +2175,7 @@ class Drive {
   void pid_turn_relative_set(double target, int speed, e_angle_behavior behavior, bool slew_on);
 
   /**
-   * Sets the robot to turn using only the left or right side relative to initial heading without okapi units, only using slew if globally enabled.
+   * Sets the robot to turn using only the left or right side relative to initial heading without  units, only using slew if globally enabled.
    *
    * \param type
    *        L_SWING or R_SWING
@@ -2189,7 +2187,7 @@ class Drive {
   void pid_swing_set(e_swing type, double target, int speed);
 
   /**
-   * Sets the robot to turn using only the left or right side relative to initial heading without okapi units, only using slew if globally enabled.
+   * Sets the robot to turn using only the left or right side relative to initial heading without  units, only using slew if globally enabled.
    *
    * \param type
    *        L_SWING or R_SWING
@@ -2203,7 +2201,7 @@ class Drive {
   void pid_swing_set(e_swing type, double target, int speed, e_angle_behavior behavior);
 
   /**
-   * Sets the robot to turn using only the left or right side relative to initial heading without okapi units, using slew if enabled for this motion.
+   * Sets the robot to turn using only the left or right side relative to initial heading without  units, using slew if enabled for this motion.
    *
    * \param type
    *        L_SWING or R_SWING
@@ -2217,7 +2215,7 @@ class Drive {
   void pid_swing_set(e_swing type, double target, int speed, bool slew_on);
 
   /**
-   * Sets the robot to turn using only the left or right side relative to initial heading without okapi units, using slew if enabled for this motion.
+   * Sets the robot to turn using only the left or right side relative to initial heading without  units, using slew if enabled for this motion.
    *
    * \param type
    *        L_SWING or R_SWING
@@ -2231,7 +2229,7 @@ class Drive {
   void pid_swing_set(e_swing type, double target, int speed, e_angle_behavior behavior, bool slew_on);
 
   /**
-   * Sets the robot to turn using only the left or right side relative to initial heading without okapi units, only using slew if globally enabled.
+   * Sets the robot to turn using only the left or right side relative to initial heading without  units, only using slew if globally enabled.
    *
    * \param type
    *        L_SWING or R_SWING
@@ -2245,7 +2243,7 @@ class Drive {
   void pid_swing_set(e_swing type, double target, int speed, int opposite_speed);
 
   /**
-   * Sets the robot to turn using only the left or right side relative to initial heading without okapi units, only using slew if globally enabled.
+   * Sets the robot to turn using only the left or right side relative to initial heading without  units, only using slew if globally enabled.
    *
    * \param type
    *        L_SWING or R_SWING
@@ -2259,7 +2257,7 @@ class Drive {
   void pid_swing_set(e_swing type, double target, int speed, int opposite_speed, e_angle_behavior behavior);
 
   /**
-   * Sets the robot to turn using only the left or right side relative to initial heading without okapi units, using slew if enabled for this motion.
+   * Sets the robot to turn using only the left or right side relative to initial heading without  units, using slew if enabled for this motion.
    *
    * \param type
    *        L_SWING or R_SWING
@@ -2275,7 +2273,7 @@ class Drive {
   void pid_swing_set(e_swing type, double target, int speed, int opposite_speed, bool slew_on);
 
   /**
-   * Sets the robot to turn using only the left or right side relative to initial heading without okapi units, using slew if enabled for this motion.
+   * Sets the robot to turn using only the left or right side relative to initial heading without  units, using slew if enabled for this motion.
    *
    * \param type
    *        L_SWING or R_SWING
@@ -2293,52 +2291,52 @@ class Drive {
   void pid_swing_set(e_swing type, double target, int speed, int opposite_speed, e_angle_behavior behavior, bool slew_on);
 
   /**
-   * Sets the robot to turn using only the left or right side relative to initial heading with okapi units, only using slew if globally enabled.
+   * Sets the robot to turn using only the left or right side relative to initial heading with  units, only using slew if globally enabled.
    *
    * \param type
    *        L_SWING or R_SWING
    * \param p_target
-   *        target value in okapi angle units
+   *        target value in  angle units
    * \param speed
    *        0 to 127, max speed during motion
    */
-  void pid_swing_set(e_swing type, okapi::QAngle p_target, int speed);
+  void pid_swing_set(e_swing type, units::Angle p_target, int speed);
 
   /**
-   * Sets the robot to turn using only the left or right side relative to initial heading with okapi units, only using slew if globally enabled.
+   * Sets the robot to turn using only the left or right side relative to initial heading with  units, only using slew if globally enabled.
    *
    * \param type
    *        L_SWING or R_SWING
    * \param p_target
-   *        target value in okapi angle units
+   *        target value in  angle units
    * \param speed
    *        0 to 127, max speed during motion
    * \param behavior
    *        changes what direction the robot will turn.  can be left, right, shortest, longest, raw
    */
-  void pid_swing_set(e_swing type, okapi::QAngle p_target, int speed, e_angle_behavior behavior);
+  void pid_swing_set(e_swing type, units::Angle p_target, int speed, e_angle_behavior behavior);
 
   /**
-   * Sets the robot to turn using only the left or right side relative to initial heading with okapi units, using slew if enabled for this motion.
+   * Sets the robot to turn using only the left or right side relative to initial heading with  units, using slew if enabled for this motion.
    *
    * \param type
    *        L_SWING or R_SWING
    * \param p_target
-   *        target value in okapi angle units
+   *        target value in  angle units
    * \param speed
    *        0 to 127, max speed during motion
    * \param slew_on
    *        ramp up from a lower speed to your target speed
    */
-  void pid_swing_set(e_swing type, okapi::QAngle p_target, int speed, bool slew_on);
+  void pid_swing_set(e_swing type, units::Angle p_target, int speed, bool slew_on);
 
   /**
-   * Sets the robot to turn using only the left or right side relative to initial heading with okapi units, using slew if enabled for this motion.
+   * Sets the robot to turn using only the left or right side relative to initial heading with  units, using slew if enabled for this motion.
    *
    * \param type
    *        L_SWING or R_SWING
    * \param p_target
-   *        target value in okapi angle units
+   *        target value in  angle units
    * \param speed
    *        0 to 127, max speed during motion
    * \param behavior
@@ -2346,161 +2344,147 @@ class Drive {
    * \param slew_on
    *        ramp up from a lower speed to your target speed
    */
-  void pid_swing_set(e_swing type, okapi::QAngle p_target, int speed, e_angle_behavior behavior, bool slew_on);
+  void pid_swing_set(e_swing type, units::Angle p_target, int speed, e_angle_behavior behavior, bool slew_on);
 
   /**
-   * Sets the robot to turn using only the left or right side relative to initial heading with okapi units, only using slew if globally enabled.
+   * Sets the robot to turn using only the left or right side relative to initial heading with  units, only using slew if globally enabled.
    *
    * \param type
    *        L_SWING or R_SWING
    * \param p_target
-   *        target value in okapi angle units
+   *        target value in  angle units
    * \param speed
    *        0 to 127, max speed during motion
    * \param opposite_speed
    *        -127 to 127, max speed of the opposite side of the drive during the swing. this is used for arcs, and is defaulted to 0
    */
-  void pid_swing_set(e_swing type, okapi::QAngle p_target, int speed, int opposite_speed);
+  void pid_swing_set(e_swing type, units::Angle p_target, int speed, int opposite_speed);
 
   /**
-   * Sets the robot to turn using only the left or right side relative to initial heading with okapi units, only using slew if globally enabled.
+   * Sets the robot to turn using only the left or right side relative to initial heading with  units, only using slew if globally enabled.
    *
    * \param type
    *        L_SWING or R_SWING
    * \param p_target
-   *        target value in okapi angle units
-   * \param speed
-   *        0 to 127, max speed during motion
-   * \param opposite_speed
-   *        -127 to 127, max speed of the opposite side of the drive during the swing. this is used for arcs, and is defaulted to 0
-   * \param behavior
-   *        changes what direction the robot will turn.  can be left, right, shortest, longest, raw
-   */
-  void pid_swing_set(e_swing type, okapi::QAngle p_target, int speed, int opposite_speed, e_angle_behavior behavior);
-
-  /**
-   * Sets the robot to turn using only the left or right side relative to initial heading with okapi units, using slew if enabled for this motion.
-   *
-   * \param type
-   *        L_SWING or R_SWING
-   * \param p_target
-   *        target value in okapi angle units
-   * \param speed
-   *        0 to 127, max speed during motion
-   * \param opposite_speed
-   *        -127 to 127, max speed of the opposite side of the drive during the swing. this is used for arcs, and is defaulted to 0
-   * \param slew_on
-   *        ramp up from a lower speed to your target speed
-   */
-  void pid_swing_set(e_swing type, okapi::QAngle p_target, int speed, int opposite_speed, bool slew_on);
-
-  /**
-   * Sets the robot to turn only using the left or right side relative to initial heading using PID with okapi units, using slew if enabled for this motion.
-   *
-   * \param type
-   *        L_SWING or R_SWING
-   * \param p_target
-   *        target value in okapi angle units
+   *        target value in  angle units
    * \param speed
    *        0 to 127, max speed during motion
    * \param opposite_speed
    *        -127 to 127, max speed of the opposite side of the drive during the swing. this is used for arcs, and is defaulted to 0
    * \param behavior
    *        changes what direction the robot will turn.  can be left, right, shortest, longest, raw
+   */
+  void pid_swing_set(e_swing type, units::Angle p_target, int speed, int opposite_speed, e_angle_behavior behavior);
+
+  /**
+   * Sets the robot to turn using only the left or right side relative to initial heading with  units, using slew if enabled for this motion.
+   *
+   * \param type
+   *        L_SWING or R_SWING
+   * \param p_target
+   *        target value in  angle units
+   * \param speed
+   *        0 to 127, max speed during motion
+   * \param opposite_speed
+   *        -127 to 127, max speed of the opposite side of the drive during the swing. this is used for arcs, and is defaulted to 0
    * \param slew_on
    *        ramp up from a lower speed to your target speed
    */
-  void pid_swing_set(e_swing type, okapi::QAngle p_target, int speed, int opposite_speed, e_angle_behavior behavior, bool slew_on);
+  void pid_swing_set(e_swing type, units::Angle p_target, int speed, int opposite_speed, bool slew_on);
 
   /**
-   * Sets the robot to turn only using the left or right side relative to current heading using PID with okapi units, only using slew if globally enabled.
+   * Sets the robot to turn only using the left or right side relative to initial heading using PID with  units, using slew if enabled for this motion.
    *
    * \param type
    *        L_SWING or R_SWING
    * \param p_target
-   *        target value in okapi angle units
+   *        target value in  angle units
+   * \param speed
+   *        0 to 127, max speed during motion
+   * \param opposite_speed
+   *        -127 to 127, max speed of the opposite side of the drive during the swing. this is used for arcs, and is defaulted to 0
+   * \param behavior
+   *        changes what direction the robot will turn.  can be left, right, shortest, longest, raw
+   * \param slew_on
+   *        ramp up from a lower speed to your target speed
+   */
+  void pid_swing_set(e_swing type, units::Angle p_target, int speed, int opposite_speed, e_angle_behavior behavior, bool slew_on);
+
+  /**
+   * Sets the robot to turn only using the left or right side relative to current heading using PID with  units, only using slew if globally enabled.
+   *
+   * \param type
+   *        L_SWING or R_SWING
+   * \param p_target
+   *        target value in  angle units
    * \param speed
    *        0 to 127, max speed during motion
    */
-  void pid_swing_relative_set(e_swing type, okapi::QAngle p_target, int speed);
+  void pid_swing_relative_set(e_swing type, units::Angle p_target, int speed);
 
   /**
-   * Sets the robot to turn only using the left or right side relative to current heading using PID with okapi units, only using slew if globally enabled.
+   * Sets the robot to turn only using the left or right side relative to current heading using PID with  units, only using slew if globally enabled.
    *
    * \param type
    *        L_SWING or R_SWING
    * \param p_target
-   *        target value in okapi angle units
+   *        target value in  angle units
    * \param speed
    *        0 to 127, max speed during motion
    */
-  void pid_swing_relative_set(e_swing type, okapi::QAngle p_target, int speed, e_angle_behavior behavior);
+  void pid_swing_relative_set(e_swing type, units::Angle p_target, int speed, e_angle_behavior behavior);
 
   /**
-   * Sets the robot to turn only using the left or right side relative to current heading using PID with okapi units, using slew if enabled for this motion.
+   * Sets the robot to turn only using the left or right side relative to current heading using PID with  units, using slew if enabled for this motion.
    *
    * \param type
    *        L_SWING or R_SWING
    * \param p_target
-   *        target value in okapi angle units
+   *        target value in  angle units
    * \param speed
    *        0 to 127, max speed during motion
    */
-  void pid_swing_relative_set(e_swing type, okapi::QAngle p_target, int speed, bool slew_on);
+  void pid_swing_relative_set(e_swing type, units::Angle p_target, int speed, bool slew_on);
 
   /**
-   * Sets the robot to turn only using the left or right side relative to current heading using PID with okapi units, using slew if enabled for this motion.
+   * Sets the robot to turn only using the left or right side relative to current heading using PID with  units, using slew if enabled for this motion.
    *
    * \param type
    *        L_SWING or R_SWING
    * \param p_target
-   *        target value in okapi angle units
+   *        target value in  angle units
    * \param speed
    *        0 to 127, max speed during motion
    */
-  void pid_swing_relative_set(e_swing type, okapi::QAngle p_target, int speed, e_angle_behavior behavior, bool slew_on);
+  void pid_swing_relative_set(e_swing type, units::Angle p_target, int speed, e_angle_behavior behavior, bool slew_on);
 
   /**
-   * Sets the robot to turn only using the left or right side relative to current heading using PID with okapi units, only using slew if globally enabled.
+   * Sets the robot to turn only using the left or right side relative to current heading using PID with  units, only using slew if globally enabled.
    *
    * \param type
    *        L_SWING or R_SWING
    * \param p_target
-   *        target value in okapi angle units
+   *        target value in  angle units
    * \param speed
    *        0 to 127, max speed during motion
    * \param opposite_speed
    *        -127 to 127, max speed of the opposite side of the drive during the swing. this is used for arcs, and is defaulted to 0
    */
-  void pid_swing_relative_set(e_swing type, okapi::QAngle p_target, int speed, int opposite_speed);
+  void pid_swing_relative_set(e_swing type, units::Angle p_target, int speed, int opposite_speed);
 
   /**
-   * Sets the robot to turn only using the left or right side relative to current heading using PID with okapi units, only using slew if globally enabled.
+   * Sets the robot to turn only using the left or right side relative to current heading using PID with  units, only using slew if globally enabled.
    *
    * \param type
    *        L_SWING or R_SWING
    * \param p_target
-   *        target value in okapi angle units
+   *        target value in  angle units
    * \param speed
    *        0 to 127, max speed during motion
    * \param opposite_speed
    *        -127 to 127, max speed of the opposite side of the drive during the swing. this is used for arcs, and is defaulted to 0
    */
-  void pid_swing_relative_set(e_swing type, okapi::QAngle p_target, int speed, int opposite_speed, e_angle_behavior behavior);
-
-  /**
-   * Sets the robot to turn only using the left or right side relative to current heading using PID with okapi units, using slew if enabled for this motion.
-   *
-   * \param type
-   *        L_SWING or R_SWING
-   * \param p_target
-   *        target value in okapi angle units
-   * \param speed
-   *        0 to 127, max speed during motion
-   * \param opposite_speed
-   *        -127 to 127, max speed of the opposite side of the drive during the swing. this is used for arcs, and is defaulted to 0
-   */
-  void pid_swing_relative_set(e_swing type, okapi::QAngle p_target, int speed, int opposite_speed, bool slew_on);
+  void pid_swing_relative_set(e_swing type, units::Angle p_target, int speed, int opposite_speed, e_angle_behavior behavior);
 
   /**
    * Sets the robot to turn only using the left or right side relative to current heading using PID with okapi units, using slew if enabled for this motion.
@@ -2514,7 +2498,21 @@ class Drive {
    * \param opposite_speed
    *        -127 to 127, max speed of the opposite side of the drive during the swing. this is used for arcs, and is defaulted to 0
    */
-  void pid_swing_relative_set(e_swing type, okapi::QAngle p_target, int speed, int opposite_speed, e_angle_behavior behavior, bool slew_on);
+  void pid_swing_relative_set(e_swing type, units::Angle p_target, int speed, int opposite_speed, bool slew_on);
+
+  /**
+   * Sets the robot to turn only using the left or right side relative to current heading using PID with okapi units, using slew if enabled for this motion.
+   *
+   * \param type
+   *        L_SWING or R_SWING
+   * \param p_target
+   *        target value in okapi angle units
+   * \param speed
+   *        0 to 127, max speed during motion
+   * \param opposite_speed
+   *        -127 to 127, max speed of the opposite side of the drive during the swing. this is used for arcs, and is defaulted to 0
+   */
+  void pid_swing_relative_set(e_swing type, units::Angle p_target, int speed, int opposite_speed, e_angle_behavior behavior, bool slew_on);
 
   /**
    * Sets the robot to turn only using the left or right side relative to current heading using PID without okapi units, only using slew if globally enabled.
@@ -2628,7 +2626,7 @@ class Drive {
   /**
    * Sets heading of imu and target of PID, okapi angle.
    */
-  void drive_angle_set(okapi::QAngle p_angle);
+  void drive_angle_set(units::Angle p_angle);
 
   /**
    * Sets heading of imu and target of PID, takes double as an angle.
@@ -2646,7 +2644,7 @@ class Drive {
    * \param target
    *        for turning, using okapi units
    */
-  void pid_wait_until(okapi::QAngle target);
+  void pid_wait_until(units::Angle target);
 
   /**
    * Lock the code in a while loop until this position has passed for driving with okapi units.
@@ -2654,7 +2652,7 @@ class Drive {
    * \param target
    *        for driving, using okapi units
    */
-  void pid_wait_until(okapi::QLength target);
+  void pid_wait_until(Length target);
 
   /**
    * Lock the code in a while loop until this position has passed for driving without okapi units.
@@ -2805,7 +2803,7 @@ class Drive {
    * \param input
    *        okapi angle unit
    */
-  void pid_turn_chain_constant_set(okapi::QAngle input);
+  void pid_turn_chain_constant_set(units::Angle input);
 
   /**
    * Sets the amount that the PID will overshoot target by to maintain momentum into the next motion.
@@ -2889,7 +2887,7 @@ class Drive {
    * \param input
    *        okapi angle unit
    */
-  void pid_swing_chain_constant_set(okapi::QAngle input);
+  void pid_swing_chain_constant_set(units::Angle input);
 
   /**
    * Sets the amount that the PID will overshoot target by to maintain momentum into the next motion.
@@ -2899,7 +2897,7 @@ class Drive {
    * \param input
    *        okapi angle unit
    */
-  void pid_swing_chain_forward_constant_set(okapi::QAngle input);
+  void pid_swing_chain_forward_constant_set(units::Angle input);
 
   /**
    * Sets the amount that the PID will overshoot target by to maintain momentum into the next motion.
@@ -2909,7 +2907,7 @@ class Drive {
    * \param input
    *        okapi angle unit
    */
-  void pid_swing_chain_backward_constant_set(okapi::QAngle input);
+  void pid_swing_chain_backward_constant_set(units::Angle input);
 
   /**
    * Sets the amount that the PID will overshoot target by to maintain momentum into the next motion.
@@ -3037,7 +3035,7 @@ class Drive {
    * \param input
    *        okapi length unit
    */
-  void pid_drive_chain_constant_set(okapi::QLength input);
+  void pid_drive_chain_constant_set(Length input);
 
   /**
    * Sets the amount that the PID will overshoot target by to maintain momentum into the next motion.
@@ -3047,7 +3045,7 @@ class Drive {
    * \param input
    *        okapi length unit
    */
-  void pid_drive_chain_forward_constant_set(okapi::QLength input);
+  void pid_drive_chain_forward_constant_set(Length input);
 
   /**
    * Sets the amount that the PID will overshoot target by to maintain momentum into the next motion.
@@ -3057,7 +3055,7 @@ class Drive {
    * \param input
    *        okapi length unit
    */
-  void pid_drive_chain_backward_constant_set(okapi::QLength input);
+  void pid_drive_chain_backward_constant_set(Length input);
 
   /**
    * Sets the amount that the PID will overshoot target by to maintain momentum into the next motion.
@@ -3211,7 +3209,7 @@ class Drive {
    * \param use_imu
    *        true adds the imu for velocity calculation in conjunction with the main sensor, false doesn't
    */
-  void pid_odom_turn_exit_condition_set(okapi::QTime p_small_exit_time, okapi::QAngle p_small_error, okapi::QTime p_big_exit_time, okapi::QAngle p_big_error, okapi::QTime p_velocity_exit_time, okapi::QTime p_mA_timeout, bool use_imu = true);
+  void pid_odom_turn_exit_condition_set(Time p_small_exit_time, units::Angle p_small_error, Time p_big_exit_time, units::Angle p_big_error, Time p_velocity_exit_time, Time p_mA_timeout, bool use_imu = true);
 
   /**
    * Set's constants for odom driving exit conditions.
@@ -3231,7 +3229,7 @@ class Drive {
    * \param use_imu
    *        true adds the imu for velocity calculation in conjunction with the main sensor, false doesn't
    */
-  void pid_odom_drive_exit_condition_set(okapi::QTime p_small_exit_time, okapi::QLength p_small_error, okapi::QTime p_big_exit_time, okapi::QLength p_big_error, okapi::QTime p_velocity_exit_time, okapi::QTime p_mA_timeout, bool use_imu = true);
+  void pid_odom_drive_exit_condition_set(Time p_small_exit_time, Length p_small_error, Time p_big_exit_time, Length p_big_error, Time p_velocity_exit_time, Time p_mA_timeout, bool use_imu = true);
 
   /**
    * Set's constants for drive exit conditions.
@@ -3251,7 +3249,7 @@ class Drive {
    * \param use_imu
    *        true adds the imu for velocity calculation in conjunction with the main sensor, false doesn't
    */
-  void pid_drive_exit_condition_set(okapi::QTime p_small_exit_time, okapi::QLength p_small_error, okapi::QTime p_big_exit_time, okapi::QLength p_big_error, okapi::QTime p_velocity_exit_time, okapi::QTime p_mA_timeout, bool use_imu = true);
+  void pid_drive_exit_condition_set(Time p_small_exit_time, Length p_small_error, Time p_big_exit_time, Length p_big_error, Time p_velocity_exit_time, Time p_mA_timeout, bool use_imu = true);
 
   /**
    * Set's constants for turn exit conditions.
@@ -3271,7 +3269,7 @@ class Drive {
    * \param use_imu
    *        true adds the imu for velocity calculation in conjunction with the main sensor, false doesn't
    */
-  void pid_turn_exit_condition_set(okapi::QTime p_small_exit_time, okapi::QAngle p_small_error, okapi::QTime p_big_exit_time, okapi::QAngle p_big_error, okapi::QTime p_velocity_exit_time, okapi::QTime p_mA_timeout, bool use_imu = true);
+  void pid_turn_exit_condition_set(Time p_small_exit_time, units::Angle p_small_error, Time p_big_exit_time, units::Angle p_big_error, Time p_velocity_exit_time, Time p_mA_timeout, bool use_imu = true);
 
   /**
    * Set's constants for swing exit conditions.
@@ -3291,7 +3289,7 @@ class Drive {
    * \param use_imu
    *        true adds the imu for velocity calculation in conjunction with the main sensor, false doesn't
    */
-  void pid_swing_exit_condition_set(okapi::QTime p_small_exit_time, okapi::QAngle p_small_error, okapi::QTime p_big_exit_time, okapi::QAngle p_big_error, okapi::QTime p_velocity_exit_time, okapi::QTime p_mA_timeout, bool use_imu = true);
+  void pid_swing_exit_condition_set(Time p_small_exit_time, units::Angle p_small_error, Time p_big_exit_time, units::Angle p_big_error, Time p_velocity_exit_time, Time p_mA_timeout, bool use_imu = true);
 
   /**
    * Set's constants for drive exit conditions.
