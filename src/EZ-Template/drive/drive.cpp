@@ -208,7 +208,7 @@ double Drive::drive_tick_per_inch() {
   if (is_tracker == ODOM_TRACKER)
     return odom_tracker_right->ticks_per_inch();
 
-  CIRCUMFERENCE = WHEEL_DIAMETER * M_PI;
+  CIRCUMFERENCE = WHEEL_DIAMETER * M_PI;  // find the circumference of the wheel (in inches)
 
   if (is_tracker == DRIVE_ADI_ENCODER || is_tracker == DRIVE_ROTATION)
     TICK_PER_REV = CARTRIDGE * RATIO;
